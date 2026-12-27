@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Awesome First Contributions · Himanshu Kumar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 2vw 5vw;
+      max-width: 1230px;
+      font: 16px/1.5 system-ui;
+      background: #fbf7ed;
+      color: #153830;
+      --accent: #a83b14;
+    }
+    header,
+    footer,
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    header,
+    footer,
+    small,
+    label,
+    output {
+      font:
+        13px/1.5 ui-monospace,
+        monospace;
+    }
+    header,
+    footer {
+      padding: 18px 0;
+    }
+    header {
+      border-bottom: 1px solid #14383150;
+      justify-content: space-between;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    h1 {
+      font-size: clamp(40px, 6.4vw, 78px);
+      line-height: 0.99;
+      letter-spacing: -0.075em;
+      margin: 5vh 0 18px;
+      max-width: 15ch;
+    }
+    i {
+      color: var(--accent);
+    }
+    input,
+    select,
+    button {
+      font: 600 15px system-ui;
+      padding: 12px;
+      background: white;
+      border: 1px solid #15383055;
+      border-radius: 9px;
+      color: inherit;
+      width: 100%;
+    }
+    label {
+      flex: 1;
+      min-width: 180px;
+    }
+    select,
+    input {
+      margin-top: 6px;
+    }
+    button {
+      cursor: pointer;
+      width: auto;
+      background: #153830;
+      color: white;
+    }
+    button:hover {
+      background: var(--accent);
+    }
+    nav {
+      margin: 32px 0 22px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    #results {
+      display: grid;
+      gap: 8px;
+    }
+    #results button {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 16px;
+      background: #fff;
+      color: #153830;
+      padding: 18px;
+      overflow-wrap: anywhere;
+    }
+    #results button[aria-pressed="true"] {
+      color: white;
+      background: var(--accent);
+    }
+    #results button:hover {
+      outline: 2px solid var(--accent);
+    }
+    strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: -0.035em;
+    }
+    article {
+      background: #123931;
+      color: #fff9e8;
+      padding: clamp(19px, 3vw, 38px);
+      border-radius: 16px;
+      overflow-wrap: anywhere;
+    }
+    article a {
+      display: inline-block;
+      margin: 8px 15px 8px 0;
+      color: #aceec8;
+    }
+    h2 {
+      letter-spacing: -0.045em;
+      line-height: 1.13;
+      font-size: 32px;
+    }
+    pre {
+      padding: 15px;
+      background: #09271f;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    article button {
+      background: #ffab78;
+      color: #102921;
+    }
+    article button:hover {
+      background: white;
+    }
+    footer {
+      margin-top: 45px;
+      border-top: 1px solid #15383040;
+    }
+    footer strong {
+      margin-right: auto;
+    }
+    @media (max-width: 740px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      #results {
+        max-height: 250px;
+        overflow: auto;
+      }
+      nav {
+        gap: 8px;
+      }
+      label {
+        min-width: 125px;
+      }
+      #results button {
+        padding: 12px;
+      }
+      strong {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <header>
+    <a href="https://codewithimanshu.github.io/codewithimanshu/"
+      >HK / THE BUILD ROOM</a
+    ><a href="https://github.com/codewithimanshu/awesome-first-contributions"
+      >Source ↗</a
+    >
+  </header>
+  <h1>Awesome First Contributions<i>.</i></h1>
+  <p>
+    Study a real first merge. Choose the language and tools you have, then find
+    a small change of your own.
+  </p>
+  <nav>
+    <label
+      >Filter by text<input id="q" type="search" placeholder="Search" /></label
+    ><label>Language<select id="kind"></select></label
+    ><label>Suggested setup<select id="setup"></select></label
+    ><button id="reset">Reset</button>
+  </nav>
+  <output id="count"></output>
+  <main>
+    <div id="results"></div>
+    <article id="detail" aria-live="polite"></article>
+  </main>
+  <footer>
+    <strong>Himanshu Kumar</strong
+    ><a href="https://github.com/codewithimanshu">GitHub</a
+    ><a href="https://www.linkedin.com/in/codewithimanshu">LinkedIn</a
+    ><a href="https://instagram.com/codewithimanshu">Instagram</a>
+  </footer>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const rows = [
+      [
+        "mdn/content",
+        "HTML",
+        "Browser",
+        "IbahimRo",
+        47089,
+        18,
+        "Explain when a reader can see HTML comments.",
+        "Compare the page in a browser and in View Source. Describe the difference in a single sentence.",
+        "https://github.com/mdn/content/blob/main/CONTRIBUTING.md",
+      ],
+      [
+        "firstcontributions/first-contributions",
+        "Markdown",
+        "Git",
+        "vanshikasas",
+        130731,
+        27,
+        "Practice a pull request by adding a name.",
+        "Fork the practice repo, read its placement rules and edit only your own entry.",
+        "https://github.com/firstcontributions/first-contributions#readme",
+      ],
+      [
+        "freeCodeCamp/freeCodeCamp",
+        "Markdown",
+        "Browser",
+        "SleepyMoz",
+        72098,
+        21,
+        "Correct the wording in a bisection exercise.",
+        "Read a lesson one step at a time. Check the task description and tests agree before proposing a change.",
+        "https://contribute.freecodecamp.org/",
+      ],
+      [
+        "nodejs/node",
+        "JavaScript",
+        "Node.js",
+        "vansharora21",
+        68025,
+        7,
+        "Correct the output of a TypeScript stripping example.",
+        "Run an example with the documented Node version. Compare the actual output line by line.",
+        "https://github.com/nodejs/node/blob/main/CONTRIBUTING.md",
+      ],
+      [
+        "pandas-dev/pandas",
+        "Python",
+        "Browser",
+        "paulakrasik",
+        73167,
+        21,
+        "Repair broken links in blog posts.",
+        "Open a broken link and locate the replacement in the original publisher’s documentation.",
+        "https://pandas.pydata.org/docs/development/contributing.html",
+      ],
+      [
+        "scikit-learn/scikit-learn",
+        "Python",
+        "Python environment",
+        "BinaryGenius06",
+        35816,
+        22,
+        "Correct the solver documentation for LogisticRegressionCV.",
+        "Compare a parameter description with the accepted values in the implementation.",
+        "https://scikit-learn.org/stable/developers/contributing.html",
+      ],
+    ];
+    function detail(repo, language, setup, user, n, day, task, tryIt, guide) {
+      const base = "https://github.com/" + repo;
+      $("detail").innerHTML =
+        `<small>FIRST MERGE · ${day} DEC 2026</small><h2>${task}</h2><a href="${base}/pull/${n}/files">@${user} · #${n} ↗</a><p>Try this with ${setup}</p><p>${tryIt}</p><small>Check the guide before opening a PR. These examples have already merged. Setup describes the investigation only.</small><br><a href="${guide}">Contribution guide ↗</a><a href="${base}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">Search issues ↗</a>`;
+    }
+    for (const [idx, id] of [
+      [1, "kind"],
+      [2, "setup"],
+    ])
+      for (const v of ["All", ...new Set(rows.map((r) => r[idx]))])
+        $(id).add(new Option(v, v));
+    function show() {
+      const matches = rows.filter(
+        (r) =>
+          r
+            .join(" ")
+            .toLowerCase()
+            .includes($("q").value.trim().toLowerCase()) &&
+          ["All", r[1]].includes($("kind").value) &&
+          ["All", r[2]].includes($("setup").value),
+      );
+      $("results").replaceChildren();
+      $("detail").textContent = "Try a different search or reset the filters.";
+      $("count").value = matches.length + " of " + rows.length + " matches";
+      matches.forEach((r, i) => {
+        const b = document.createElement("button");
+        b.innerHTML =
+          "<small>0" +
+          (i + 1) +
+          "</small><span><strong>" +
+          r[0] +
+          "</strong><small>" +
+          r[1] +
+          " · " +
+          r[2] +
+          "</small></span>";
+        b.onclick = () => {
+          for (const item of $("results").children)
+            item.setAttribute("aria-pressed", String(item === b));
+          detail(...r);
+        };
+        $("results").append(b);
+        if (i === 0) b.click();
+      });
+    }
+    for (const el of document.querySelectorAll("input,select"))
+      el.oninput = show;
+    $("reset").onclick = () => {
+      $("q").value = "";
+      $("kind").value = $("setup").value = "All";
+      show();
+    };
+    show();
+  </script>
+</html>
